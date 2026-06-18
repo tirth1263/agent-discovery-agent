@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI Agent Discovery Agent: search and compare AI agents across NANDA, MCP, Virtuals, A2A, and ERC-8004 registries.">
+    <title>AI Agent Discovery Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AI Agent Discovery Agent home">
+        <span class="brand-mark">AD</span>
+        <span>Agent Discovery Agent</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#search">Search</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/tirth1263/agent-discovery-agent">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Universal AI agent search</p>
+          <h1>Discover useful AI agents across every major registry.</h1>
+          <p class="hero-text">Search NANDA, MCP, Virtuals Protocol, A2A, and ERC-8004 from one clean interface, then compare capabilities, endpoints, trust signals, and alternatives.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#search">Try the web search</a>
+            <a class="button secondary" href="https://github.com/tirth1263/agent-discovery-agent">View repository</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Agent registry network visualization">
+          <div class="orbital">
+            <span class="node n1">NANDA</span>
+            <span class="node n2">MCP</span>
+            <span class="node n3">A2A</span>
+            <span class="node n4">ERC-8004</span>
+            <span class="node n5">Virtuals</span>
+            <span class="core">UAID</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="search" class="search-band">
+        <div class="section-heading">
+          <p class="eyebrow">Live discovery</p>
+          <h2>Search the Registry Broker API</h2>
+        </div>
+        <form class="search-panel" id="searchForm">
+          <label for="query">Query</label>
+          <div class="search-row">
+            <input id="query" name="query" type="search" value="code review agents" autocomplete="off">
+            <button type="submit">Search</button>
+          </div>
+          <div class="filters" aria-label="Search filters">
+            <label>
+              Registry
+              <select id="registry" name="registry">
+                <option value="">All registries</option>
+                <option value="nanda">NANDA</option>
+                <option value="mcp">MCP</option>
+                <option value="virtuals">Virtuals</option>
+                <option value="a2a">A2A</option>
+                <option value="erc-8004">ERC-8004</option>
+              </select>
+            </label>
+            <label>
+              Type
+              <select id="type" name="type">
+                <option value="">All types</option>
+                <option value="ai-agents">AI agents</option>
+                <option value="mcp-servers">MCP servers</option>
+              </select>
+            </label>
+            <label>
+              Limit
+              <select id="limit" name="limit">
+                <option>6</option>
+                <option selected>9</option>
+                <option>12</option>
+              </select>
+            </label>
+          </div>
+        </form>
+        <div class="status" id="status" role="status">Ready to search live indexed agents.</div>
+        <div class="results" id="results" aria-live="polite"></div>
+      </section>
+
+      <section id="features" class="features">
+        <div class="section-heading">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Built for comparing agents, not just finding names.</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <h3>Universal Search</h3>
+            <p>Query indexed agents and MCP servers through the Registry Broker API with registry, protocol, type, and capability filters.</p>
+          </article>
+          <article>
+            <h3>Agent Details</h3>
+            <p>Fetch UAID profiles with capabilities, endpoint metadata, protocol details, registry origin, and trust information when available.</p>
+          </article>
+          <article>
+            <h3>Similar Agents</h3>
+            <p>Use a known UAID to surface alternatives and neighboring agents that advertise related functionality.</p>
+          </article>
+          <article>
+            <h3>Agno + Nebius CLI</h3>
+            <p>Ask natural-language questions in the terminal and let a Qwen model on Nebius turn them into precise discovery actions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="registries">
+        <div class="section-heading">
+          <p class="eyebrow">Coverage</p>
+          <h2>Supported Registries</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Registry</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>NANDA</td><td>MIT's Network for AI Networked Digital Agents</td></tr>
+              <tr><td>MCP</td><td>Model Context Protocol servers</td></tr>
+              <tr><td>Virtuals</td><td>Virtuals Protocol on-chain agents</td></tr>
+              <tr><td>A2A</td><td>Google's Agent-to-Agent protocol</td></tr>
+              <tr><td>ERC-8004</td><td>Ethereum standard for on-chain agents</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="install" class="install">
+        <div class="section-heading">
+          <p class="eyebrow">Run locally</p>
+          <h2>Installation</h2>
+        </div>
+        <div class="steps">
+          <article>
+            <h3>1. Clone the repository</h3>
+            <pre><code>git clone https://github.com/tirth1263/agent-discovery-agent.git
+cd agent-discovery-agent</code></pre>
+          </article>
+          <article>
+            <h3>2. Install dependencies</h3>
+            <pre><code>pip install -r requirements.txt</code></pre>
+          </article>
+          <article>
+            <h3>3. Add your Nebius key</h3>
+            <pre><code>cp .env.example .env
+# Edit .env and set NEBIUS_API_KEY</code></pre>
+          </article>
+          <article>
+            <h3>4. Run the agent</h3>
+            <pre><code>python main.py</code></pre>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built with Agno, Nebius Token Factory, and the HOL Registry Broker API.</span>
+      <a href="https://hol.org/registry/docs">Registry Broker docs</a>
+    </footer>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>

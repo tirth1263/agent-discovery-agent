@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-discovery-agent"
+version = "0.1.0"
+description = "A CLI discovery agent for finding and comparing AI agents across Registry Broker registries."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Tirth Rank" }]
+dependencies = [
+  "agno>=2.3.0",
+  "httpx>=0.27.0",
+  "openai>=1.58.0",
+  "pydantic>=2.9.0",
+  "python-dotenv>=1.0.1",
+  "rich>=13.9.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0"]
+
+[project.urls]
+Homepage = "https://github.com/tirth1263/agent-discovery-agent"
+Documentation = "https://tirth1263.github.io/agent-discovery-agent/"
+Repository = "https://github.com/tirth1263/agent-discovery-agent"
+
+[project.scripts]
+agent-discovery-agent = "agent_discovery_agent.cli:main"
+
+[tool.setuptools]
+packages = ["agent_discovery_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
